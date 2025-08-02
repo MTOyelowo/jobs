@@ -1,5 +1,6 @@
 import type { FC, JSX } from "react";
 import Image from "next/image";
+import SectionHeader from "@/app/components/common/section-header";
 
 const Hero: FC = (): JSX.Element => {
   return (
@@ -11,11 +12,17 @@ const Hero: FC = (): JSX.Element => {
         className="object-cover"
         priority
       />
-      <div className="relative z-10 flex items-center justify-center h-full">
-        <div className="text-center text-white">
-          <h1 className="text-5xl font-bold mb-4">Hero Title</h1>
-          <p className="text-xl">Hero subtitle text here</p>
-        </div>
+      <div className="relative z-10 flex items-center h-full">
+        <SectionHeader
+          header="Hero Title"
+          subtitle="Hero subtitle text here"
+          headerSize="3xl"
+          subtitleSize="xl"
+          alignment="center"
+          gap="md"
+          headerColor="white"
+          subtitleColor="white"
+        />
       </div>
     </div>
   );

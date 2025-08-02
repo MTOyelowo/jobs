@@ -4,6 +4,7 @@ import type { FC, JSX } from "react";
 import { useEffect, useState } from "react";
 import MaxWidth from "./max-width";
 import Logo from "../common/logo";
+import Button from "../common/button";
 
 /**
  * Smart Navigation Component with Hide/Show Behavior
@@ -153,12 +154,20 @@ const Nav: FC = (): JSX.Element => {
 
           {/* Desktop Action buttons - visible on medium screens and larger */}
           <div className="hidden md:flex gap-[14px]">
-            <button className="px-5 py-[10px] bg-transparent text-[#149DFF] border border-[#149DFF] rounded-[10px]">
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() => console.log("Login clicked")}
+            >
               Login
-            </button>
-            <button className="px-5 py-[10px] bg-[#149DFF] text-white border border-[#149DFF] rounded-[10px]">
+            </Button>
+            <Button
+              variant="filled"
+              size="md"
+              onClick={() => console.log("Sign up clicked")}
+            >
               Sign up Free
-            </button>
+            </Button>
           </div>
 
           {/* Mobile menu button - visible on small screens only */}
@@ -208,18 +217,28 @@ const Nav: FC = (): JSX.Element => {
 
               {/* Mobile Action Buttons */}
               <div className="pt-4 space-y-3">
-                <button
-                  onClick={closeMobileMenu}
-                  className="w-full px-5 py-3 bg-transparent text-[#149DFF] border border-[#149DFF] rounded-[10px] text-center"
+                <Button
+                  variant="outline"
+                  size="lg"
+                  fullWidth
+                  onClick={() => {
+                    closeMobileMenu();
+                    console.log("Mobile Login clicked");
+                  }}
                 >
                   Login
-                </button>
-                <button
-                  onClick={closeMobileMenu}
-                  className="w-full px-5 py-3 bg-[#149DFF] text-white border border-[#149DFF] rounded-[10px] text-center"
+                </Button>
+                <Button
+                  variant="filled"
+                  size="lg"
+                  fullWidth
+                  onClick={() => {
+                    closeMobileMenu();
+                    console.log("Mobile Sign up clicked");
+                  }}
                 >
                   Sign up Free
-                </button>
+                </Button>
               </div>
             </div>
           </MaxWidth>
