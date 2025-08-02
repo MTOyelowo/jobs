@@ -1,5 +1,6 @@
 import Nav from "../components/layouts/nav";
 import Hero from "./components/hero";
+import Pricing from "./components/pricing";
 
 export default function Home() {
   return (
@@ -25,7 +26,7 @@ export default function Home() {
         </section>
 
         <section id="pricing" className="min-h-screen bg-green-50 p-8">
-          <h2 className="text-3xl font-bold text-center">Pricing</h2>
+          <Pricing />
         </section>
 
         <section id="testimonials" className="min-h-screen bg-yellow-50 p-8">
