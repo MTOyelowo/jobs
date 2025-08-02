@@ -15,11 +15,19 @@ import Logo from "../common/logo";
  * 4. Hides when clicking navigation links and stays hidden until manual scroll
  * 5. Background changes from transparent (at top) to white (when scrolled)
  *
+ * MOBILE FEATURES:
+ * 6. Responsive design with hamburger menu on mobile (< md breakpoint)
+ * 7. Animated hamburger icon that transforms to X when open
+ * 8. Full-width mobile menu overlay with navigation links and buttons
+ * 9. Mobile menu closes when nav links are clicked
+ *
  * KEY FEATURES:
  * - Smooth animations using CSS transforms
  * - Scroll direction detection
  * - Smart link navigation handling
  * - Performance optimized with passive event listeners
+ * - Mobile-first responsive design
+ * - Accessible hamburger menu with proper ARIA labels
  */
 
 interface navItem {
@@ -46,6 +54,9 @@ const Nav: FC = (): JSX.Element => {
 
   // Flag to prevent auto-showing nav after clicking a link
   const [isNavigating, setIsNavigating] = useState(false);
+
+  // State to control mobile menu visibility
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     // Function to handle scroll events
@@ -94,8 +105,21 @@ const Nav: FC = (): JSX.Element => {
     // Set navigation flag to prevent auto-showing during scroll-to-section
     setIsNavigating(true);
 
+    // Close mobile menu if it's open
+    setIsMobileMenuOpen(false);
+
     // Note: Navigation will remain hidden until user manually scrolls
     // The isNavigating flag will be reset in the scroll handler
+  };
+
+  // Function to toggle mobile menu open/closed
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  // Function to close mobile menu (used when clicking outside or on links)
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
   };
 
   return (
@@ -113,8 +137,8 @@ const Nav: FC = (): JSX.Element => {
           {/* Logo section - left side of navigation */}
           <Logo width={151} height={36} />
 
-          {/* Navigation links - center of navigation */}
-          <div className="flex gap-[50px]">
+          {/* Desktop Navigation links - visible on medium screens and larger */}
+          <div className="hidden md:flex gap-[50px]">
             {navItems.map((item) => (
               <a
                 key={item.title}
@@ -127,8 +151,8 @@ const Nav: FC = (): JSX.Element => {
             ))}
           </div>
 
-          {/* Action buttons - right side of navigation */}
-          <div className="flex gap-[14px]">
+          {/* Desktop Action buttons - visible on medium screens and larger */}
+          <div className="hidden md:flex gap-[14px]">
             <button className="px-5 py-[10px] bg-transparent text-[#149DFF] border border-[#149DFF] rounded-[10px]">
               Login
             </button>
@@ -136,8 +160,71 @@ const Nav: FC = (): JSX.Element => {
               Sign up Free
             </button>
           </div>
+
+          {/* Mobile menu button - visible on small screens only */}
+          <button
+            onClick={toggleMobileMenu}
+            className="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1"
+            aria-label="Toggle mobile menu"
+          >
+            {/* Hamburger icon - three horizontal lines */}
+            <span
+              className={`h-0.5 w-6 bg-[#111827] transition-all duration-300 ${
+                isMobileMenuOpen ? "rotate-45 translate-y-2" : ""
+              }`}
+            ></span>
+            <span
+              className={`h-0.5 w-6 bg-[#111827] transition-all duration-300 ${
+                isMobileMenuOpen ? "opacity-0" : ""
+              }`}
+            ></span>
+            <span
+              className={`h-0.5 w-6 bg-[#111827] transition-all duration-300 ${
+                isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
+              }`}
+            ></span>
+          </button>
         </div>
       </MaxWidth>
+
+      {/* Mobile Menu Overlay - slides down from top when open */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-white shadow-lg border-t">
+          <MaxWidth>
+            <div className="py-6 space-y-4">
+              {/* Mobile Navigation Links */}
+              <div className="space-y-4">
+                {navItems.map((item) => (
+                  <a
+                    key={item.title}
+                    href={item.href}
+                    onClick={handleNavClick} // Hide nav and close mobile menu when clicked
+                    className="block text-lg text-[#111827] hover:text-[#149DFF] transition-colors"
+                  >
+                    {item.title}
+                  </a>
+                ))}
+              </div>
+
+              {/* Mobile Action Buttons */}
+              <div className="pt-4 space-y-3">
+                <button
+                  onClick={closeMobileMenu}
+                  className="w-full px-5 py-3 bg-transparent text-[#149DFF] border border-[#149DFF] rounded-[10px] text-center"
+                >
+                  Login
+                </button>
+                <button
+                  onClick={closeMobileMenu}
+                  className="w-full px-5 py-3 bg-[#149DFF] text-white border border-[#149DFF] rounded-[10px] text-center"
+                >
+                  Sign up Free
+                </button>
+              </div>
+            </div>
+          </MaxWidth>
+        </div>
+      )}
     </nav>
   );
 };
